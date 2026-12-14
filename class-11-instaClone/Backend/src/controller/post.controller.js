@@ -17,15 +17,15 @@ async function postCreate(req, res) {
     folder: "gallery",
   });
 
-  const post = await postModel.create({
-    caption: req.body.caption,
-    imgUrl: file.url,
-    user: req.user.id,
-  });
+ const post = await postModel.create({
+  caption:req.body.caption,
+  imgUrl:file.url,
+  user: req.user.id,
+ });
   res.status(201).json({
-    meassage: "post create sucessfully",
-    post,
-  });
+  meassage:"post create successfully",
+  post
+ })
 }
 
 async function getPostController(req, res) {

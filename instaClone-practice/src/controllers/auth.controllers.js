@@ -4,17 +4,19 @@ const bcrypt =require("bcryptjs")
 
 async function registerController(req, res) {
   const { username, email, password, bio, ProfileImage } = req.body;
-  const userAlreadyExist = await userModel.findOne({
-    $or: [{ username }, { email }],
+
+  const userAlreadyExist = await userModel.findOne({  // pahile find karu rahilo aapn uer pahile ahe ki nhi ya sthi 
+
+    $or: [{ username }, { email }],   // user name and emial sathi vegala code nhibliha ycha ahe mhanun $or cha uese kela 
   });
   if (userAlreadyExist) {
     return res.status(404).json({
       meassage:
         " user already Exist" +
-        (userAlreadyExist.email === email ? "with username" : " with Email"),
+        (userAlreadyExist.email === email ? "with username" : " with Email"),// dono pn condition ekach vela check hotil 
     });
   }
-  const hash = await  bcrypt.hash(password,10)
+  const hash = await  bcrypt.hash(password,10) // hash create chya pahile ghetla kashasathi tr password create zla pahije ya sathi 
   
   const user = await userModel.create({
     username,
@@ -24,7 +26,7 @@ async function registerController(req, res) {
     ProfileImage,
   });
 
-  const token = jwt.sign(
+  const token = jwt.sign(   // beacause find karntsthi ki user toch ahe mhanun 
     {
       id: user._id,
     },
@@ -62,7 +64,7 @@ async function loginController(req, res) {
       meassage: " user not found",
     });
   }
- const isPasswordExist = await bcrypt.compare(password,user.password)
+ const isPasswordExist = await bcrypt.compare(password,user.password) // compare pass word user password 
 
   if(!isPasswordExist){
     return res.status(409).json({

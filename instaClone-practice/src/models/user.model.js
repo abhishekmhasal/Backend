@@ -3,7 +3,7 @@ const mongoose = require("mongoose")
 const userSchema = new mongoose.Schema({
   username : {
     type: String,
-    unique: [ true ," this user nmae already exist"],
+    unique: [ true ," this user name already exist"],
     required: true
   },
   email:{
