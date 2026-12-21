@@ -16,6 +16,10 @@ async function identifire( req ,res, next){
       return res.status(401).json({
         meassage: " user not authorized",
       });
+
 }
+
+req.user= decoded
+next()
 }
 module.exports = identifire

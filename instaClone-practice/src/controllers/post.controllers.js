@@ -1,10 +1,25 @@
 const postModel = require("../models/post.model");
+const ImageKit = require("@imagekit/nodejs");
+const { toFile } = require("@imagekit/nodejs");
+const likeModel = require("../models/like.model");
+
+const imageKit = new ImageKit({
+  privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
+});
 
 async function CreatePostController(req, res) {
-  const post = postModel.create({
-    caption: req.body.caption,
+  console.log(req.body, req.file);
+  console.log("File", req.file);
+
+  const file = await imageKit.files.upload({
+    file: await toFile(Buffer.from(req.file.buffer), "file"),
+    fileName: "Test",
+  });
+
+  const post = await postModel.create({
+    Caption: req.body.Caption,
     imgUrl: file.url,
-    user: rew.body.user,
+    user: req.user.id,
   });
   res.status(201).json({
     meassage: "post create Successfully",
@@ -13,22 +28,7 @@ async function CreatePostController(req, res) {
 }
 
 async function getPostController(req, res) {
-  const token = req.cookies.token;
-  if (!token) {
-    return res.status(401).json({
-      meassage: " Unsuthorized Acesss",
-    });
-  }
-  let decoded = null;
-  try {
-    decoded = jwt.verify(token, process.env.JWT_SECRET);
-  } catch (err) {
-    return res.status(401).json({
-      meassage: " token not found ",
-    });
-  }
-
-  const userId = decoded.id;
+  const userId = req.user.id;
   const posts = await postModel.find({
     user: userId,
   });
@@ -39,22 +39,7 @@ async function getPostController(req, res) {
 }
 
 async function getAllDeatailspostController(req, res) {
-  const token = req.cookies.token;
-  let decoded = null;
-
-  if (!token) {
-    return res.status(401).json({
-      meassage: "Unauthorized acesss",
-    });
-  }
-  try {
-    decoded = jwt.verify(process.env.JWT_SECRET);
-  } catch (err) {
-    return res.status(401).json({
-      meassage: "invalid token",
-    });
-  }
-  const userID = decoded.id;
+  const userId = req.user.id;
   const postId = req.params.postId;
 
   const post = await postModel.findById(postId);
@@ -64,11 +49,9 @@ async function getAllDeatailspostController(req, res) {
     });
   }
 
-  const isValidUser = post.user === userID;
+  const isValidUser = post.user.toString() === userId;
   if (!isValidUser) {
-    res.status(403).json({
-      meassage: "Forbidden  Content ",
-    });
+    res.status(403).json({ meassage: "Forbidden  Content " });
   }
   res.status(200).json({
     meassage: "All post fetched Successfully",
@@ -76,8 +59,29 @@ async function getAllDeatailspostController(req, res) {
   });
 }
 
+async function likePostController(req, res) {
+  const username = req.user.username;
+  const postId = req.params.postId;
+
+  const post = await postModel.findById(postId);
+
+  if (!post) {
+    return res.status(404).json({
+      meassage: " post not Found",
+    });
+  }
+  const like = await likeModel.create({
+    post: postId,
+    user: username,
+  });
+  res.status(200).json({
+    meassage: "post liked successfully",
+    like,
+  });
+}
 module.exports = {
   CreatePostController,
   getPostController,
   getAllDeatailspostController,
+  likePostController,
 };

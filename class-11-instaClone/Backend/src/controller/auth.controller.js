@@ -1,7 +1,6 @@
 const userModel = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
-const { get } = require("../routes/auth.routes");
 
 //logic code pura jata hai controller file ke andar
 
@@ -81,7 +80,7 @@ async function loginController(req, res) {
       meassage: " Invalid password",
     });
   }
-  const token = jwt.sign(
+   const token = jwt.sign(
     {
       id: user._id,
       username: user.username,
@@ -95,15 +94,16 @@ async function loginController(req, res) {
   res.cookie("token", token);
 
   res.status(200).json({
-    meassage: " user logged in sucessfully",
+    meassage: " user logged in  sucessfully",
     user: {
-      id: user.id,
       email: user.email,
-      username: user.username,
+      usename: user.username,
       bio: user.bio,
       ProfileImage: user.ProfileImage,
     },
+    token,
   });
+  
 }
 
 async function getController(req, res) {

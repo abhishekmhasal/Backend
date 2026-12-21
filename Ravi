@@ -1,0 +1,10 @@
+{
+  "meassage": " user register sucessfully",
+  "user": {
+    "email": "ravi@ravi",
+    "usename": "Ravi",
+    "bio": " ravi",
+    "ProfileImage": "https://ik.imagekit.io/jtxbarti5x/Default_pfp.jpg?updatedAt=1792227194163"
+  },
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjc5NWYyOTczMGIwMWIyMzcyMWMyOSIsInVzZXJuYW1lIjoiUmF2aSIsImlhdCI6MTc5Nzc1NjQwMiwiZXhwIjoxNzk3ODQyODAyfQ.Ku1YGvlvNU2mh9_KS3qowL5CAeUu7HT8y1VKxkxf8xk"
+}
